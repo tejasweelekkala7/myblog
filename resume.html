@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Tejaswee Lekkala — Senior Data Engineer</title>
+<style>
+
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9pt;
+  color: #1a1a1a;
+  line-height: 1.5;
+  background: #f1f5f9;
+}
+
+/* ── SCREEN PREVIEW WRAPPER ── */
+@media screen {
+  .sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 30px auto;
+    background: #fff;
+    padding: 14mm 16mm;
+    box-shadow: 0 4px 24px rgba(0,0,0,.15);
+  }
+}
+
+/* ── PRINT ── */
+@media print {
+  body { background: #fff; }
+  .sheet { width: 100%; margin: 0; padding: 0; box-shadow: none; }
+  a { color: #2563eb !important; }
+}
+
+/* ════════════════════════════
+   HEADER
+════════════════════════════ */
+.rh { text-align: center; padding-bottom: 8px; border-bottom: 2px solid #1e3a5f; margin-bottom: 10px; }
+.rh-name { font-size: 20pt; font-weight: 700; color: #1e3a5f; letter-spacing: 2.5px; text-transform: uppercase; }
+.rh-role { font-size: 10.5pt; font-weight: 600; color: #2563eb; margin-top: 2px; }
+.rh-links {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: 0 10px; margin-top: 5px; font-size: 8pt; color: #444;
+}
+.rh-links a { color: #2563eb; text-decoration: none; }
+.rh-links .d { color: #ccc; }
+
+/* ════════════════════════════
+   SECTION
+════════════════════════════ */
+.rs { margin-bottom: 10px; }
+.rs-h {
+  font-size: 8pt; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1.4px; color: #1e3a5f;
+  border-bottom: 1.2px solid #1e3a5f;
+  padding-bottom: 2px; margin-bottom: 6px;
+}
+
+/* ════════════════════════════
+   SUMMARY
+════════════════════════════ */
+.rs-sum { font-size: 8.8pt; color: #333; line-height: 1.6; }
+
+/* ════════════════════════════
+   SKILLS
+════════════════════════════ */
+.sk { display: grid; grid-template-columns: 138px 1fr; row-gap: 3px; column-gap: 8px; }
+.sk-k { font-size: 8.2pt; font-weight: 700; color: #1e3a5f; }
+.sk-v { font-size: 8.2pt; color: #333; }
+
+/* ════════════════════════════
+   JOB
+════════════════════════════ */
+.job { margin-bottom: 9px; }
+.job-h { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0; }
+.job-t { font-size: 9.8pt; font-weight: 700; color: #111; }
+.job-d { font-size: 8pt; font-weight: 600; color: #444; white-space: nowrap; }
+.job-c { font-size: 8.8pt; font-weight: 600; color: #2563eb; margin-top: 1px; }
+.badge {
+  display: inline-block; font-size: 7.2pt; font-weight: 700;
+  padding: 0 8px; border-radius: 3px; border: 1px solid;
+  line-height: 1.7; margin: 3px 0 4px;
+}
+.az  { background: #e8f0fe; color: #1a56c4; border-color: #c5d8fc; }
+.aws { background: #fff8e6; color: #b45309; border-color: #fde68a; }
+.gcp { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+
+.job ul { padding-left: 13px; margin: 0; }
+.job li { font-size: 8.5pt; color: #333; line-height: 1.55; margin-bottom: 2px; }
+.job li b { color: #111; }
+.job-tags { font-size: 7.8pt; color: #555; margin-top: 3px; }
+.job-tags b { color: #1e3a5f; }
+
+/* ════════════════════════════
+   EDU + CERT — 2 column
+════════════════════════════ */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.edu-r { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.edu-d { font-size: 9pt; font-weight: 700; color: #111; }
+.edu-s { font-size: 8.3pt; font-weight: 600; color: #2563eb; }
+.edu-l { font-size: 8pt; color: #777; white-space: nowrap; margin-left: 6px; }
+
+/* ════════════════════════════
+   RESPONSIVE — MOBILE
+════════════════════════════ */
+@media screen and (max-width: 680px) {
+  .sheet { width: 100%; margin: 0; padding: 6mm 5mm; box-shadow: none; border-radius: 0; }
+  .rh-name { font-size: 15pt; letter-spacing: 1px; }
+  .rh-role { font-size: 9pt; }
+  .sk { grid-template-columns: 110px 1fr; }
+  .two { grid-template-columns: 1fr; gap: 0; }
+  .job-h { flex-direction: column; }
+  .job-d { margin-top: 1px; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ══ HEADER ══ -->
+  <div class="rh">
+    <div class="rh-name">Tejaswee Lekkala</div>
+    <div class="rh-role">Senior Data Engineer &nbsp;|&nbsp; Cloud &amp; Big Data Architect</div>
+    <div class="rh-links">
+      <a href="mailto:tejasweelekkala24@gmail.com">tejasweelekkala24@gmail.com</a>
+      <span class="d">|</span>
+      <a href="https://linkedin.com/in/tejaswee-data-engineer" target="_blank">linkedin.com/in/tejaswee-data-engineer</a>
+      <span class="d">|</span>
+      <a href="https://calendly.com/tejasweelekkala24/intro-call-tejaswee-lekkala" target="_blank">Book a Call</a>
+      <span class="d">|</span>
+      <span>Canada &nbsp;·&nbsp; Open to Remote</span>
+    </div>
+  </div>
+
+  <!-- ══ SUMMARY ══ -->
+  <div class="rs">
+    <div class="rs-h">Professional Summary</div>
+    <div class="rs-sum">Senior Data Engineer with <b>6+ years of experience</b> designing and optimizing scalable <b>ETL/ELT pipelines</b>, data lakehouse architectures, and cloud-native platforms across <b>Microsoft Azure, Amazon AWS, and GCP</b>. Proven expertise in <b>Apache Spark, PySpark, Kafka, Snowflake, Azure Databricks, Redshift, and BigQuery</b>. Strong background in real-time streaming, <b>Apache Airflow</b> orchestration, CI/CD automation, and <b>AI/ML-integrated data engineering</b> including LLMs, NLP, and GenAI. Currently at <b>Mastercard, Toronto</b> — seeking Senior Data Engineer roles in Canada and Remote.</div>
+  </div>
+
+  <!-- ══ SKILLS ══ -->
+  <div class="rs">
+    <div class="rs-h">Technical Skills</div>
+    <div class="sk">
+      <div class="sk-k">Programming</div>         <div class="sk-v">Python, Scala, SQL, Shell Scripting</div>
+      <div class="sk-k">Big Data Processing</div> <div class="sk-v">Apache Spark, PySpark, Hadoop, Spark Streaming, MapReduce</div>
+      <div class="sk-k">Big Data Ecosystem</div>  <div class="sk-v">HDFS, Hive, Pig, HBase, Sqoop, Impala, Flume, Zookeeper</div>
+      <div class="sk-k">Streaming</div>            <div class="sk-v">Apache Kafka, Kafka Streams, Google Pub/Sub, Azure Event Hub</div>
+      <div class="sk-k">Data Warehousing</div>     <div class="sk-v">Snowflake, Amazon Redshift, Google BigQuery, Azure Synapse, Databricks</div>
+      <div class="sk-k">Cloud Platforms</div>      <div class="sk-v">Azure (ADF, ADLS Gen2, Databricks, Synapse) · AWS (S3, EMR, Glue, Redshift) · GCP (BigQuery, Dataflow, Pub/Sub)</div>
+      <div class="sk-k">ETL / Orchestration</div>  <div class="sk-v">Apache Airflow, Azure Data Factory, AWS Glue, ETL/ELT Pipeline Design</div>
+      <div class="sk-k">Databases</div>            <div class="sk-v">MySQL, PostgreSQL, MongoDB, Cassandra, HBase</div>
+      <div class="sk-k">AI / ML / GenAI</div>      <div class="sk-v">PySpark MLlib, LLMs, NLP, Prompt Engineering, RAG, MLOps, GitHub Copilot</div>
+      <div class="sk-k">DevOps &amp; CI/CD</div>   <div class="sk-v">Git, Jenkins, GitHub Actions, Docker, Kubernetes, Maven</div>
+      <div class="sk-k">Security</div>             <div class="sk-v">RBAC, IAM, Azure Active Directory, Encryption, AWS CloudTrail</div>
+      <div class="sk-k">Monitoring &amp; BI</div>  <div class="sk-v">CloudWatch, Datadog, Prometheus, Power BI, Tableau</div>
+    </div>
+  </div>
+
+  <!-- ══ EXPERIENCE ══ -->
+  <div class="rs">
+    <div class="rs-h">Work Experience</div>
+
+    <!-- Mastercard -->
+    <div class="job">
+      <div class="job-h">
+        <div class="job-t">Senior Data Engineer — Azure</div>
+        <div class="job-d">Sep 2024 – Present</div>
+      </div>
+      <div class="job-c">Mastercard &nbsp;·&nbsp; Toronto, ON, Canada &nbsp;·&nbsp; Full-Time</div>
+      <div><span class="badge az">Microsoft Azure</span></div>
+      <ul>
+        <li>Designed scalable <b>ETL/ELT pipelines</b> using Python, Scala, and SQL to ingest and transform large volumes of <b>financial data</b> into enterprise data platforms.</li>
+        <li>Built cloud-native pipelines with <b>Azure Data Factory, Azure Databricks, and Apache Airflow</b> for reliable orchestration of batch and real-time workloads.</li>
+        <li>Developed distributed processing using <b>Apache Spark and PySpark on Azure Databricks</b> for financial reporting and risk analytics at scale.</li>
+        <li>Architected <b>Data Lakes on ADLS Gen2</b> integrated with Azure Synapse and Snowflake for enterprise BI and advanced analytics.</li>
+        <li>Built <b>real-time streaming pipelines</b> with <b>Apache Kafka and Azure Event Hub</b> processing millions of financial transaction events daily.</li>
+        <li>Enforced <b>data governance and compliance</b> using Azure AD, RBAC, and encryption to meet PCI-DSS and GDPR requirements.</li>
+        <li>Automated deployments via <b>CI/CD (Git, Jenkins, Docker, Kubernetes)</b>; integrated <b>LLMs and NLP</b> using PySpark MLlib and GitHub Copilot.</li>
+      </ul>
+      <div class="job-tags"><b>Technologies:</b> Azure Databricks · ADF · Kafka · PySpark · Snowflake · Synapse · Airflow · LLMs · Docker · Kubernetes · Python · Scala · SQL</div>
+    </div>
+
+    <!-- AWS -->
+    <div class="job">
+      <div class="job-h">
+        <div class="job-t">Senior Data Engineer — AWS</div>
+        <div class="job-d">Sep 2023 – Sep 2024</div>
+      </div>
+      <div class="job-c">Enterprise Client &nbsp;·&nbsp; Canada &nbsp;·&nbsp; Full-Time</div>
+      <div><span class="badge aws">Amazon AWS</span></div>
+      <ul>
+        <li>Architected <b>ETL/ELT pipelines</b> using <b>AWS Glue, Lambda, and Amazon EMR</b> to process enterprise data into centralized <b>Data Lakes on S3</b>.</li>
+        <li>Built high-performance data warehousing using <b>Amazon Redshift, Snowflake, and BigQuery</b> for analytics and regulatory reporting at enterprise scale.</li>
+        <li>Developed real-time ingestion using <b>Apache Kafka, Flume, and Sqoop</b>; implemented distributed processing with <b>Hadoop and Apache Spark</b> for multi-TB datasets.</li>
+        <li>Automated orchestration with <b>Apache Airflow and GitHub Actions</b>; enforced security using <b>IAM, AWS CloudTrail, and CloudWatch</b>.</li>
+      </ul>
+      <div class="job-tags"><b>Technologies:</b> AWS Glue · EMR · S3 · Redshift · Snowflake · BigQuery · Kafka · Spark · Airflow · IAM · CloudTrail · Jenkins · Python · SQL</div>
+    </div>
+
+    <!-- GCP -->
+    <div class="job">
+      <div class="job-h">
+        <div class="job-t">Data Engineer — GCP</div>
+        <div class="job-d">May 2019 – Dec 2022</div>
+      </div>
+      <div class="job-c">KPR Techno Software Solutions &nbsp;·&nbsp; Hyderabad, India &nbsp;·&nbsp; Full-Time</div>
+      <div><span class="badge gcp">Google Cloud Platform</span></div>
+      <ul>
+        <li>Delivered scalable pipelines on <b>GCP using BigQuery, Cloud Dataflow, and Pub/Sub</b> to process pharmaceutical and healthcare data from enterprise sources.</li>
+        <li>Developed <b>ETL/ELT workflows</b> integrating MySQL, PostgreSQL, MongoDB, Cassandra, and HBase into <b>BigQuery and Snowflake</b> for analytics and regulatory reporting.</li>
+        <li>Built <b>Data Lake architectures</b> on GCS and BigQuery; implemented ingestion with <b>Apache Kafka, Flume, and Sqoop</b> for real-time and batch workloads.</li>
+        <li>Developed transformations using <b>PySpark, MapReduce, Hive, and Pig</b>; orchestrated with <b>Apache Airflow and CI/CD</b> (Git, Maven, Jenkins) in an Agile environment.</li>
+      </ul>
+      <div class="job-tags"><b>Technologies:</b> GCP · BigQuery · Dataflow · Pub/Sub · PySpark · Kafka · Airflow · Snowflake · Hadoop · Hive · Jenkins · Python · SQL</div>
+    </div>
+  </div>
+
+  <!-- ══ EDU + CERT ══ -->
+  <div class="two">
+    <div class="rs">
+      <div class="rs-h">Education</div>
+      <div class="edu-r">
+        <div><div class="edu-d">PG Diploma — Predictive Analytics</div><div class="edu-s">Conestoga College</div></div>
+        <div class="edu-l">Canada</div>
+      </div>
+      <div class="edu-r">
+        <div><div class="edu-d">Bachelor of Computer Applications</div><div class="edu-s">Sri Venkateswara University</div></div>
+        <div class="edu-l">India</div>
+      </div>
+    </div>
+    <div class="rs">
+      <div class="rs-h">Certifications</div>
+      <div class="sk">
+        <div class="sk-k">In Progress</div><div class="sk-v">Microsoft DP-203 — Azure Data Engineer Associate</div>
+        <div class="sk-k">Target</div><div class="sk-v">AWS Data Engineer Associate · Snowflake SnowPro Core</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

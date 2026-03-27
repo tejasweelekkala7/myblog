@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Tejaswee Lekkala — Senior Data Engineer with 6+ years building scalable data pipelines, cloud platforms, and AI-integrated data systems across Azure, AWS, and GCP."/>
+<meta name="keywords" content="Senior Data Engineer, ETL ELT Pipelines, Apache Spark, PySpark, Snowflake, Azure Databricks, AWS Redshift, GCP BigQuery, Apache Kafka, Hadoop, Python Scala SQL, Airflow, Data Lake, Data Warehouse, MLOps, LLM GenAI, CI CD DevOps"/>
+<title>Tejaswee Lekkala — Senior Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+
+/* ── TOKENS ── */
+:root {
+  --bg:#f4f6fb; --surface:#ffffff; --surface2:#f0f3f8;
+  --border:#e2e8f0; --border2:#c8d4e4;
+  --navy:#0d1b3e; --blue:#2255cc; --blue-soft:#eef3ff;
+  --ink:#0f172a; --slate:#334155; --muted:#64748b; --subtle:#94a3b8;
+  --grad:linear-gradient(135deg,#1a3a6b 0%,#2255cc 55%,#0891b2 100%);
+  --sh1:0 1px 4px rgba(15,23,42,.08);
+  --sh2:0 4px 16px rgba(15,23,42,.1);
+  --sh3:0 12px 40px rgba(15,23,42,.13);
+  --shb:0 6px 28px rgba(34,85,204,.22);
+  --r6:6px; --r10:10px; --r14:14px; --r20:20px; --pill:999px;
+  --nav:64px; --max:1100px;
+}
+[data-theme="dark"] {
+  --bg:#080d1a; --surface:#0f1629; --surface2:#141e35;
+  --border:#1e2d4a; --border2:#243660;
+  --navy:#a8c0f0; --blue:#5b8ef0; --blue-soft:rgba(91,142,240,.1);
+  --ink:#e8edf8; --slate:#b8c8e0; --muted:#7890a8; --subtle:#506080;
+  --grad:linear-gradient(135deg,#1a3a6b,#5b8ef0 55%,#38bdf8 100%);
+  --sh1:0 1px 4px rgba(0,0,0,.4);
+  --sh2:0 4px 16px rgba(0,0,0,.4);
+  --sh3:0 12px 40px rgba(0,0,0,.5);
+  --shb:0 6px 28px rgba(91,142,240,.25);
+}
+
+/* ── BASE RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .3s,color .3s;}
+a{text-decoration:none;color:inherit;}
+ul,ol{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+img{display:block;max-width:100%;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:4px;}
+
+/* ── LAYOUT ── */
+.W{max-width:var(--max);margin:0 auto;padding:0 2rem;}
+.S{padding:5.5rem 0;}
+.SA{padding:5.5rem 0;background:var(--surface);}
+.gt{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* ── SECTION HEADERS ── */
+.eyebrow{display:inline-block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:.8rem;}
+.sec-title{font-size:clamp(1.75rem,3.5vw,2.2rem);font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.18;margin-bottom:.7rem;}
+.sec-sub{font-size:.95rem;color:var(--muted);line-height:1.8;}
+.rule{width:38px;height:3px;background:var(--grad);border-radius:3px;margin-top:.9rem;}
+.center-hd{text-align:center;margin-bottom:3.25rem;}
+.center-hd .rule{margin:.9rem auto 0;}
+.center-hd .sec-sub{max-width:500px;margin:0 auto;}
+
+/* ════════════════════════════════════════
+   OPEN TO WORK BANNER
+════════════════════════════════════════ */
+.otw-banner {
+  position: fixed;
+  top: var(--nav);
+  left: 0; right: 0;
+  z-index: 998;
+  background: linear-gradient(90deg,#14532d 0%,#166534 50%,#15803d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.52rem 3rem 0.52rem 1.25rem;
+  gap: .6rem;
+  font-size: .76rem;
+  font-weight: 600;
+  color: #fff;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  /* No fixed height — let content breathe */
+  overflow: hidden;
+  max-height: 80px;
+  transition: max-height .35s ease, opacity .35s ease, padding .35s ease;
+}
+.otw-banner.hidden {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  pointer-events: none;
+}
+.otw-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #4ade80; flex-shrink: 0;
+  animation: otw-pulse 2s ease infinite;
+}
+@keyframes otw-pulse {
+  0%  { box-shadow: 0 0 0 0   rgba(74,222,128,.7); }
+  70% { box-shadow: 0 0 0 7px rgba(74,222,128,0); }
+  100%{ box-shadow: 0 0 0 0   rgba(74,222,128,0); }
+}
+.otw-msg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;       /* wraps gracefully on narrow screens */
+  gap: .3rem .5rem;
+  text-align: center;
+  line-height: 1.5;
+}
+.otw-msg b { color: #86efac; }
+.otw-tag {
+  display: inline-flex; align-items: center; gap: .28rem;
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.22);
+  padding: .1rem .6rem; border-radius: var(--pill);
+  font-size: .68rem; font-weight: 700;
+  white-space: nowrap;
+}
+.otw-cal {
+  display: inline-flex; align-items: center; gap: .3rem;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.3);
+  color: #fff; padding: .1rem .75rem;
+  border-radius: var(--pill);
+  font-size: .68rem; font-weight: 700;
+  white-space: nowrap;
+  transition: background .2s;
+}
+.otw-cal:hover { background: rgba(255,255,255,.35); color: #fff; }
+.otw-close {
+  position: absolute; right: 1rem;
+  top: 50%; transform: translateY(-50%);
+  background: none; border: none;
+  color: rgba(255,255,255,.6);
+  font-size: .82rem; cursor: pointer;
+  padding: 4px; line-height: 1;
+  transition: color .2s;
+}
+.otw-close:hover { color: #fff; }
+
+/* hide extras on very small phones — keep 1 clean line */
+@media (max-width: 480px) {
+  .otw-tag, .otw-cal { display: none; }
+  .otw-msg { justify-content: flex-start; text-align: left; }
+  .otw-banner { justify-content: flex-start; }
+}
+
+/* ── NAVBAR ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:999;height:var(--nav);background:rgba(244,246,251,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:box-shadow .3s,background .3s;}
+[data-theme="dark"] .nav{background:rgba(8,13,26,.93);}
+.nav .W{height:100%;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:.55rem;font-size:.92rem;font-weight:700;color:var(--ink);}
+.nl-mark{width:32px;height:32px;border-radius:9px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.78rem;}
+.nav-links{display:flex;gap:2rem;}
+.nav-links a{font-size:.84rem;font-weight:500;color:var(--muted);transition:color .2s;letter-spacing:.005em;}
+.nav-links a:hover,.nav-links a.act{color:var(--ink);font-weight:600;}
+.nav-r{display:flex;align-items:center;gap:.65rem;}
+.n-resume{display:inline-flex;align-items:center;gap:.4rem;background:transparent;color:var(--blue);border:1.5px solid var(--blue);padding:.38rem 1rem;border-radius:var(--pill);font-size:.78rem;font-weight:700;transition:all .2s;}
+.n-resume:hover{background:var(--blue);color:#fff;}
+.n-hire{display:inline-flex;align-items:center;gap:.4rem;background:var(--navy);color:#fff;padding:.44rem 1.1rem;border-radius:var(--pill);font-size:.8rem;font-weight:700;transition:opacity .2s,transform .2s;}
+[data-theme="dark"] .n-hire{background:var(--blue);}
+.n-hire:hover{opacity:.88;transform:translateY(-1px);color:#fff;}
+.n-theme{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.8rem;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.n-theme:hover{border-color:var(--blue);color:var(--blue);}
+.hamburger{display:none;flex-direction:column;gap:4px;padding:6px;}
+.hamburger span{display:block;width:20px;height:1.5px;background:var(--ink);border-radius:2px;transition:.3s;}
+.mob-menu{display:none;position:fixed;top:var(--nav);left:0;right:0;z-index:997;background:var(--surface);border-bottom:1px solid var(--border);padding:1rem 2rem 1.5rem;flex-direction:column;}
+.mob-menu.open{display:flex;}
+.mob-menu a{padding:.6rem 0;font-size:.9rem;font-weight:500;color:var(--slate);border-bottom:1px solid var(--border);}
+.mob-menu a:last-child{border:none;}
+
+/* ── HERO ── (padding set by JS) ── */
+.hero{
+  min-height:100vh;
+  padding-top:calc(var(--nav) + 60px); /* JS overrides with real banner height */
+  padding-bottom:64px;
+  background:var(--surface);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  transition:padding-top .35s ease;
+}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 65% 55% at 78% 38%,rgba(34,85,204,.07),transparent),radial-gradient(ellipse 45% 40% at 15% 72%,rgba(8,145,178,.05),transparent);}
+[data-theme="dark"] .hero-bg{background:radial-gradient(ellipse 65% 55% at 78% 38%,rgba(91,142,240,.1),transparent),radial-gradient(ellipse 45% 40% at 15% 72%,rgba(56,189,248,.07),transparent);}
+.hero .W{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+
+.h-badge{display:inline-flex;align-items:center;gap:.45rem;background:var(--blue-soft);border:1px solid rgba(34,85,204,.2);color:var(--blue);padding:.28rem .85rem;border-radius:var(--pill);font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:1.5rem;}
+.hdot{width:6px;height:6px;border-radius:50%;background:#16a34a;animation:hpulse 2.2s ease infinite;}
+@keyframes hpulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5);}70%{box-shadow:0 0 0 7px rgba(22,163,74,0);}100%{box-shadow:0 0 0 0 rgba(22,163,74,0);}}
+.h-name{font-size:clamp(2.4rem,4.8vw,3.7rem);font-weight:800;color:var(--ink);letter-spacing:-.04em;line-height:1.07;margin-bottom:.55rem;}
+.h-role{font-size:clamp(1rem,2vw,1.2rem);font-weight:500;color:var(--muted);letter-spacing:-.01em;margin-bottom:1.35rem;}
+.h-role strong{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700;}
+.h-desc{font-size:.97rem;color:var(--muted);line-height:1.85;max-width:460px;margin-bottom:2rem;}
+.h-desc b{color:var(--slate);font-weight:600;}
+.h-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:2rem;}
+.chip{display:inline-flex;align-items:center;gap:.38rem;background:var(--surface2);border:1px solid var(--border);padding:.28rem .75rem;border-radius:var(--pill);font-size:.72rem;font-weight:600;color:var(--slate);font-family:'Fira Code',monospace;transition:border-color .2s,color .2s;}
+.chip:hover{border-color:var(--blue);color:var(--blue);}
+.chip-icon{width:14px;height:14px;display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;}
+
+/* Hero buttons — 2 only */
+.h-btns{display:flex;gap:.85rem;flex-wrap:wrap;}
+.btn-solid{display:inline-flex;align-items:center;gap:.5rem;background:var(--navy);color:#fff;padding:.72rem 1.55rem;border-radius:var(--pill);font-size:.88rem;font-weight:700;box-shadow:var(--shb);transition:transform .2s,box-shadow .2s;}
+[data-theme="dark"] .btn-solid{background:var(--blue);}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(34,85,204,.3);color:#fff;}
+.btn-out{display:inline-flex;align-items:center;gap:.5rem;background:var(--surface);color:var(--slate);padding:.72rem 1.4rem;border-radius:var(--pill);font-size:.88rem;font-weight:600;border:1.5px solid var(--border2);transition:all .2s;}
+.btn-out:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-soft);}
+
+/* Dashboard */
+.hero-dash-wrap{position:relative;display:flex;justify-content:center;}
+.hdash{width:420px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r20);box-shadow:var(--sh3);overflow:hidden;position:relative;z-index:3;}
+.hd-top{background:var(--grad);padding:1.2rem 1.5rem;display:flex;align-items:center;justify-content:space-between;}
+.hd-top-ttl{color:rgba(255,255,255,.9);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;}
+.hd-live{background:rgba(255,255,255,.2);color:#fff;padding:.18rem .65rem;border-radius:var(--pill);font-size:.64rem;font-weight:700;letter-spacing:.07em;}
+.hd-body{padding:1.35rem 1.5rem;}
+.mpipe{display:flex;align-items:center;gap:0;margin-bottom:1.1rem;}
+.mnode{flex:1;display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r6);padding:.55rem .35rem;}
+.mnode-ico{width:28px;height:28px;display:flex;align-items:center;justify-content:center;}
+.mnode-ico i{font-size:.95rem;}
+.mnode-lbl{font-size:.6rem;font-weight:700;color:var(--slate);}
+.marrow{flex-shrink:0;width:16px;display:flex;align-items:center;justify-content:center;color:var(--border2);font-size:.6rem;}
+.mmetrics{display:flex;gap:.6rem;margin-bottom:1rem;}
+.mmet{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r6);padding:.6rem .65rem;}
+.mmet-val{font-size:1.1rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1;}
+.mmet-lbl{font-size:.58rem;color:var(--muted);margin-top:.18rem;font-weight:500;}
+.mbar-title{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--subtle);margin-bottom:.5rem;}
+.mbars{display:flex;align-items:flex-end;gap:.3rem;height:46px;}
+.mbar{flex:1;border-radius:3px 3px 0 0;background:var(--grad);}
+.mstatus{display:flex;gap:.4rem;margin-top:1rem;}
+.mstat{flex:1;display:flex;align-items:center;gap:.35rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r6);padding:.32rem .5rem;}
+.mstat-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.mstat-dot.g{background:#16a34a;} .mstat-dot.b{background:var(--blue);} .mstat-dot.o{background:#f59e0b;}
+.mstat-lbl{font-size:.58rem;font-weight:600;color:var(--muted);}
+.fc{position:absolute;background:var(--surface);border:1px solid var(--border);border-radius:var(--r10);padding:.6rem .95rem;display:flex;align-items:center;gap:.5rem;box-shadow:var(--sh2);font-size:.75rem;font-weight:600;color:var(--ink);white-space:nowrap;z-index:5;}
+.fc.f1{top:-8px;left:-70px;animation:fa 5s ease-in-out infinite;}
+.fc.f2{top:-8px;right:-70px;animation:fa 5s ease-in-out infinite;animation-delay:-1.6s;}
+.fc.f3{bottom:20px;left:-70px;animation:fa 5s ease-in-out infinite;animation-delay:-3.1s;}
+.fc.f4{bottom:20px;right:-70px;animation:fa 5s ease-in-out infinite;animation-delay:-2.2s;}
+@keyframes fa{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ── STATS ── */
+.stats-strip{background:var(--navy);padding:2.25rem 0;}
+[data-theme="dark"] .stats-strip{background:var(--surface2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.stats-strip .W{display:flex;justify-content:space-around;flex-wrap:wrap;gap:1.5rem;}
+.ss-num{font-size:2rem;font-weight:800;color:#fff;letter-spacing:-.03em;line-height:1;}
+[data-theme="dark"] .ss-num{color:var(--blue);}
+.ss-lbl{font-size:.68rem;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.09em;margin-top:.3rem;}
+[data-theme="dark"] .ss-lbl{color:var(--muted);}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.about-vis{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r20);padding:1.75rem;box-shadow:var(--sh2);}
+.vis-hd{display:flex;align-items:center;gap:.45rem;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:1.25rem;}
+.vis-hd i{color:var(--blue);font-size:.72rem;}
+.apipe{display:flex;align-items:center;gap:0;margin-bottom:1.25rem;}
+.anode{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:var(--r6);padding:.65rem .45rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;transition:border-color .2s;}
+.anode:hover{border-color:var(--blue);}
+.anode-ico{width:30px;height:30px;display:flex;align-items:center;justify-content:center;}
+.anode-ico i{font-size:1.1rem;}
+.anode-lbl{font-size:.65rem;font-weight:700;color:var(--slate);text-align:center;}
+.anode-sub{font-size:.58rem;font-family:'Fira Code',monospace;color:var(--subtle);text-align:center;line-height:1.4;}
+.aarr{flex-shrink:0;width:16px;display:flex;align-items:center;justify-content:center;color:var(--border2);font-size:.6rem;}
+.aline{border:none;border-top:1px solid var(--border);margin:1.1rem 0;}
+.cloud-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.1rem;}
+.cb{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:600;padding:.28rem .75rem;border-radius:var(--pill);border:1px solid;}
+.cb.az{background:#e8f0fe;color:#0062ad;border-color:#c9daf8;}
+.cb.aws{background:#fff4e0;color:#c07800;border-color:#fcdfa0;}
+.cb.gcp{background:#e8f5e9;color:#1a7a3a;border-color:#c0e0c0;}
+[data-theme="dark"] .cb.az{background:rgba(0,98,173,.12);color:#6db3f5;border-color:rgba(0,98,173,.25);}
+[data-theme="dark"] .cb.aws{background:rgba(192,120,0,.1);color:#ffb74d;border-color:rgba(192,120,0,.25);}
+[data-theme="dark"] .cb.gcp{background:rgba(26,122,58,.1);color:#66bb6a;border-color:rgba(26,122,58,.25);}
+.ai-pills{display:flex;flex-wrap:wrap;gap:.35rem;}
+.pill{font-family:'Fira Code',monospace;font-size:.66rem;font-weight:500;background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:.18rem .55rem;border-radius:var(--pill);}
+.about-text p{font-size:.96rem;color:var(--muted);line-height:1.85;margin-bottom:1.1rem;}
+.about-text p b{color:var(--slate);font-weight:600;}
+.traits{display:flex;flex-direction:column;gap:.6rem;margin-top:1.5rem;}
+.trait{display:flex;align-items:flex-start;gap:.85rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r6);padding:.75rem 1rem;transition:border-color .2s;}
+.trait:hover{border-color:var(--blue);}
+.trait-ic{width:34px;height:34px;flex-shrink:0;margin-top:1px;border-radius:var(--r6);background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.88rem;}
+[data-theme="dark"] .trait-ic{background:rgba(91,142,240,.1);}
+.trait-tx h5{font-size:.85rem;font-weight:700;color:var(--slate);margin-bottom:.15rem;}
+.trait-tx p{font-size:.76rem;color:var(--muted);margin:0;line-height:1.55;}
+
+/* ── SKILLS ── */
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:3.25rem;}
+.sk-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r14);padding:1.35rem 1.4rem;position:relative;overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s;}
+.sk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.sk-card:hover{border-color:var(--blue);box-shadow:var(--sh2);transform:translateY(-2px);}
+.sk-card:hover::before{transform:scaleX(1);}
+.sk-head{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;}
+.sk-ico{width:38px;height:38px;flex-shrink:0;border-radius:var(--r6);background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.92rem;transition:background .25s,color .25s;}
+[data-theme="dark"] .sk-ico{background:rgba(91,142,240,.1);}
+.sk-card:hover .sk-ico{background:var(--navy);color:#fff;}
+[data-theme="dark"] .sk-card:hover .sk-ico{background:var(--blue);color:#fff;}
+.sk-head h3{font-size:.84rem;font-weight:700;color:var(--slate);}
+.sk-tags{display:flex;flex-wrap:wrap;gap:.3rem;}
+.skt{font-family:'Fira Code',monospace;font-size:.66rem;font-weight:500;background:var(--surface2);border:1px solid var(--border);color:var(--muted);padding:.17rem .52rem;border-radius:var(--pill);transition:background .2s,color .2s,border-color .2s;}
+.sk-card:hover .skt{background:var(--blue-soft);color:var(--blue);border-color:rgba(34,85,204,.2);}
+[data-theme="dark"] .sk-card:hover .skt{background:rgba(91,142,240,.1);}
+
+/* ── TIMELINE ── */
+.exp-wrap{margin-top:3.25rem;}
+.timeline{position:relative;display:flex;flex-direction:column;gap:0;}
+.timeline::before{content:'';position:absolute;top:0;bottom:0;left:19px;width:2px;background:linear-gradient(to bottom,var(--blue),rgba(34,85,204,.1));border-radius:2px;z-index:0;}
+[data-theme="dark"] .timeline::before{background:linear-gradient(to bottom,var(--blue),rgba(91,142,240,.05));}
+.tl-item{display:grid;grid-template-columns:40px 1fr;gap:0 1.5rem;position:relative;padding-bottom:3rem;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-dot{position:relative;z-index:1;width:40px;height:40px;flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:.15rem;}
+.tl-dot-inner{width:14px;height:14px;border-radius:50%;background:var(--blue);border:3px solid var(--surface);box-shadow:0 0 0 3px var(--blue);transition:transform .2s;}
+.tl-item:hover .tl-dot-inner{transform:scale(1.25);}
+.tl-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r14);padding:1.75rem 2rem;transition:border-color .25s,box-shadow .25s,transform .25s;position:relative;overflow:hidden;}
+.tl-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--grad);opacity:0;transition:opacity .25s;}
+.tl-item:hover .tl-card{border-color:var(--blue);box-shadow:var(--sh2);transform:translateX(4px);}
+.tl-item:hover .tl-card::before{opacity:1;}
+.tl-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;}
+.tl-role{font-size:1.1rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:.25rem;}
+.tl-co{display:flex;align-items:center;gap:.45rem;font-size:.875rem;font-weight:600;color:var(--muted);}
+.tl-co i{font-size:.75rem;color:var(--blue);}
+.tl-meta{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;flex-shrink:0;}
+.tl-period{display:inline-block;font-family:'Fira Code',monospace;font-size:.7rem;font-weight:500;background:var(--blue-soft);color:var(--blue);padding:.22rem .75rem;border-radius:var(--pill);white-space:nowrap;}
+[data-theme="dark"] .tl-period{background:rgba(91,142,240,.1);}
+.tl-loc{font-size:.72rem;color:var(--subtle);display:flex;align-items:center;gap:.3rem;}
+.tl-cloud{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:700;padding:.22rem .75rem;border-radius:var(--pill);border:1px solid;margin-bottom:1rem;}
+.tl-cloud.az{background:#e8f0fe;color:#0062ad;border-color:#c9daf8;}
+.tl-cloud.aws{background:#fff4e0;color:#c07800;border-color:#fcdfa0;}
+.tl-cloud.gcp{background:#e8f5e9;color:#1a7a3a;border-color:#c0e0c0;}
+[data-theme="dark"] .tl-cloud.az{background:rgba(0,98,173,.12);color:#6db3f5;border-color:rgba(0,98,173,.25);}
+[data-theme="dark"] .tl-cloud.aws{background:rgba(192,120,0,.1);color:#ffb74d;border-color:rgba(192,120,0,.25);}
+[data-theme="dark"] .tl-cloud.gcp{background:rgba(26,122,58,.1);color:#66bb6a;border-color:rgba(26,122,58,.25);}
+.tl-ul{display:flex;flex-direction:column;gap:.6rem;padding:0;margin:0;}
+.tl-ul li{display:flex;align-items:flex-start;gap:.7rem;font-size:.875rem;color:var(--muted);line-height:1.75;}
+.tl-bul{width:5px;height:5px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:.62rem;}
+.tl-txt{flex:1;}
+.tl-txt b{color:var(--slate);font-weight:600;}
+.tl-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.25rem;}
+.tl-tag{font-family:'Fira Code',monospace;font-size:.67rem;font-weight:600;background:var(--blue-soft);color:var(--blue);border:1px solid rgba(34,85,204,.18);padding:.2rem .65rem;border-radius:var(--pill);}
+[data-theme="dark"] .tl-tag{background:rgba(91,142,240,.1);}
+
+/* ── EDUCATION ── */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem;margin-top:3rem;}
+.edu-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r14);padding:1.75rem 2rem;position:relative;overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s;}
+.edu-card:hover{border-color:var(--blue);box-shadow:var(--sh2);transform:translateY(-2px);}
+.edu-bar{position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+.edu-ico{width:48px;height:48px;border-radius:var(--r10);background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.1rem;}
+[data-theme="dark"] .edu-ico{background:rgba(91,142,240,.1);}
+.edu-deg{font-size:.98rem;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin-bottom:.2rem;}
+.edu-school{font-size:.875rem;font-weight:600;color:var(--blue);margin-bottom:.25rem;}
+.edu-loc{font-size:.76rem;color:var(--subtle);display:flex;align-items:center;gap:.3rem;margin-bottom:.9rem;}
+.edu-ts{display:flex;flex-wrap:wrap;gap:.35rem;}
+.edu-t{font-size:.67rem;font-family:'Fira Code',monospace;font-weight:500;background:var(--surface2);border:1px solid var(--border);color:var(--muted);padding:.17rem .52rem;border-radius:var(--pill);}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;margin-top:3rem;}
+.cl h3{font-size:1.45rem;font-weight:800;color:var(--ink);letter-spacing:-.025em;line-height:1.25;margin-bottom:.85rem;}
+.cl p{font-size:.95rem;color:var(--muted);line-height:1.85;margin-bottom:1.75rem;}
+.cinfo-list{display:flex;flex-direction:column;gap:.65rem;}
+.ci-row{display:flex;align-items:center;gap:.8rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r6);padding:.8rem 1rem;transition:border-color .2s;}
+.ci-row:hover{border-color:var(--blue);}
+.ci-ico{width:34px;height:34px;flex-shrink:0;border-radius:var(--r6);background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:.88rem;}
+[data-theme="dark"] .ci-ico{background:rgba(91,142,240,.1);}
+.ci-row label{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;color:var(--subtle);font-weight:700;margin-bottom:.1rem;}
+.ci-row a,.ci-row span{font-size:.875rem;font-weight:500;color:var(--slate);transition:color .2s;}
+.ci-row a:hover{color:var(--blue);}
+.cr{display:flex;flex-direction:column;gap:.85rem;}
+.sc{display:flex;align-items:center;gap:.9rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r14);padding:1.1rem 1.3rem;transition:all .2s;}
+.sc:hover{border-color:var(--blue);box-shadow:var(--sh1);transform:translateX(4px);}
+.sc-ico{width:42px;height:42px;flex-shrink:0;border-radius:var(--r6);display:flex;align-items:center;justify-content:center;font-size:1.15rem;}
+.sc-li .sc-ico{background:#e8f0fe;color:#0a66c2;}
+.sc-em .sc-ico{background:#fce8e6;color:#c5221f;}
+.sc-cal .sc-ico{background:#e8fff4;color:#00875a;}
+[data-theme="dark"] .sc-li .sc-ico{background:rgba(10,102,194,.15);color:#6db3f5;}
+[data-theme="dark"] .sc-em .sc-ico{background:rgba(197,34,31,.1);color:#ef9a9a;}
+[data-theme="dark"] .sc-cal .sc-ico{background:rgba(0,135,90,.1);color:#4ade80;}
+.sc-txt label{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;color:var(--subtle);font-weight:700;margin-bottom:.15rem;}
+.sc-txt span{font-size:.875rem;font-weight:600;color:var(--slate);}
+.sc-arr{margin-left:auto;font-size:.75rem;color:var(--subtle);transition:transform .2s,color .2s;}
+.sc:hover .sc-arr{transform:translateX(3px);color:var(--blue);}
+.open-bar{display:flex;align-items:center;gap:.85rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--r14);padding:1rem 1.3rem;}
+.op-dot{width:9px;height:9px;border-radius:50%;background:#16a34a;flex-shrink:0;animation:hpulse 2.2s ease infinite;}
+.op-txt strong{font-size:.875rem;font-weight:700;color:var(--ink);display:block;margin-bottom:.1rem;}
+.op-txt span{font-size:.75rem;color:var(--muted);}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);padding:2rem 0;text-align:center;}
+[data-theme="dark"] footer{background:var(--surface2);border-top:1px solid var(--border);}
+footer p{font-size:.82rem;color:rgba(255,255,255,.45);}
+[data-theme="dark"] footer p{color:var(--muted);}
+footer strong{color:rgba(255,255,255,.82);}
+[data-theme="dark"] footer strong{color:var(--slate);}
+
+/* ── SCROLL REVEAL ── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.rv.d1{transition-delay:.1s;} .rv.d2{transition-delay:.2s;} .rv.d3{transition-delay:.3s;}
+.rv.in{opacity:1;transform:none;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero .W{grid-template-columns:1fr;gap:3rem;text-align:center;}
+  .h-desc{max-width:100%;}
+  .h-chips,.h-btns{justify-content:center;}
+  .hero-dash-wrap{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.n-hire,.n-resume{display:none;}
+  .hamburger{display:flex;}
+  .S,.SA{padding:3.75rem 0;}
+  .tl-item{grid-template-columns:36px 1fr;gap:0 1rem;}
+  .tl-dot{width:36px;}
+  .tl-hd{flex-direction:column;}
+  .tl-meta{align-items:flex-start;}
+  .tl-card{padding:1.35rem;}
+}
+@media(max-width:480px){
+  .sk-grid{grid-template-columns:1fr;}
+  .edu-grid{grid-template-columns:1fr;}
+  .h-name{font-size:2rem;}
+  .W{padding:0 1.25rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════ OPEN TO WORK BANNER ════ -->
+<div class="otw-banner" id="otwBanner">
+  <div class="otw-dot"></div>
+  <div class="otw-msg">
+    <span><b>Open to Work</b> &nbsp;·&nbsp; Seeking <b>Senior Data Engineer</b> roles in Canada &amp; Remote</span>
+    <span class="otw-tag"><i class="fa-solid fa-location-dot" style="font-size:.6rem"></i>&nbsp;Canada · Remote</span>
+    <a href="https://calendly.com/tejasweelekkala24/intro-call-tejaswee-lekkala" target="_blank" class="otw-cal">
+      <i class="fa-solid fa-calendar-check"></i> Book a Call
+    </a>
+  </div>
+  <button class="otw-close" id="otwClose" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button>
+</div>
+
+<!-- ════ NAVBAR ════ -->
+<nav class="nav" id="mainNav">
+  <div class="W">
+    <a href="#home" class="nav-logo">
+      <div class="nl-mark"><i class="fa-solid fa-database"></i></div>
+      Tejaswee Lekkala
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-r">
+      <button class="n-theme" id="themeBtn" aria-label="Toggle theme"><i class="fa-solid fa-moon" id="tIco"></i></button>
+      <a href="resume.html" target="_blank" class="n-resume"><i class="fa-solid fa-file-lines"></i> Resume</a>
+      <a href="https://calendly.com/tejasweelekkala24/intro-call-tejaswee-lekkala" target="_blank" class="n-hire"><i class="fa-solid fa-calendar-check"></i> Book a Call</a>
+      <button class="hamburger" id="hamBtn"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#about"      onclick="cm()">About</a>
+  <a href="#skills"     onclick="cm()">Skills</a>
+  <a href="#experience" onclick="cm()">Experience</a>
+  <a href="#education"  onclick="cm()">Education</a>
+  <a href="#contact"    onclick="cm()">Contact</a>
+  <a href="resume.html" target="_blank" onclick="cm()">📄 Resume</a>
+  <a href="https://calendly.com/tejasweelekkala24/intro-call-tejaswee-lekkala" target="_blank" onclick="cm()">📅 Book a Call</a>
+</div>
+
+<!-- ════ HERO ════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="W">
+    <!-- Left -->
+    <div class="rv">
+      <div class="h-badge"><span class="hdot"></span>Available for New Opportunities</div>
+      <h1 class="h-name">Tejaswee Lekkala</h1>
+      <p class="h-role">Senior <strong>Data Engineer</strong> &nbsp;·&nbsp; Cloud &amp; Big Data Architect</p>
+      <p class="h-desc">6+ years building enterprise-scale data pipelines, real-time streaming platforms, and cloud-native data architectures across <b>Azure, AWS, and GCP</b> — transforming complex data into clear business decisions.</p>
+      <div class="h-chips">
+        <span class="chip"><span class="chip-icon"><i class="fa-brands fa-microsoft" style="color:#0078d4"></i></span>Azure Databricks</span>
+        <span class="chip"><span class="chip-icon"><i class="fa-brands fa-aws" style="color:#ff9900"></i></span>AWS EMR</span>
+        <span class="chip"><span class="chip-icon"><i class="fa-brands fa-google" style="color:#4285f4"></i></span>BigQuery</span>
+        <span class="chip"><span class="chip-icon"><i class="fa-solid fa-fire" style="color:#e25d0e"></i></span>Apache Spark</span>
+        <span class="chip"><span class="chip-icon"><i class="fa-solid fa-snowflake" style="color:#29b5e8"></i></span>Snowflake</span>
+        <span class="chip"><span class="chip-icon"><i class="fa-solid fa-wave-square" style="color:#231f20"></i></span>Kafka</span>
+        <span class="chip"><span class="chip-icon"><i class="fa-brands fa-python" style="color:#3776ab"></i></span>Python</span>
+      </div>
+      <!-- 2 buttons only -->
+      <div class="h-btns">
+        <a href="#experience" class="btn-solid"><i class="fa-solid fa-briefcase"></i> View Experience</a>
+        <a href="https://calendly.com/tejasweelekkala24/intro-call-tejaswee-lekkala" target="_blank" class="btn-out"><i class="fa-solid fa-calendar-check"></i> Book a Call</a>
+      </div>
+    </div>
+
+    <!-- Right: Dashboard (desktop only) -->
+    <div class="hero-dash-wrap rv d2">
+      <div class="hdash">
+        <div class="hd-top">
+          <div class="hd-top-ttl"><i class="fa-solid fa-circle-nodes" style="margin-right:6px"></i>Data Platform Live View</div>
+          <div class="hd-live">● LIVE</div>
+        </div>
+        <div class="hd-body">
+          <div class="mpipe">
+            <div class="mnode"><div class="mnode-ico"><i class="fa-solid fa-wave-square" style="color:#231f20"></i></div><div class="mnode-lbl">Kafka</div></div>
+            <div class="marrow"><i class="fa-solid fa-chevron-right"></i></div>
+            <div class="mnode"><div class="mnode-ico"><i class="fa-solid fa-fire" style="color:#e25d0e"></i></div><div class="mnode-lbl">Spark</div></div>
+            <div class="marrow"><i class="fa-solid fa-chevron-right"></i></div>
+            <div class="mnode"><div class="mnode-ico"><i class="fa-solid fa-snowflake" style="color:#29b5e8"></i></div><div class="mnode-lbl">Snowflake</div></div>
+            <div class="marrow"><i class="fa-solid fa-chevron-right"></i></div>
+            <div class="mnode"><div class="mnode-ico"><i class="fa-solid fa-chart-bar" style="color:#f2c811"></i></div><div class="mnode-lbl">Power BI</div></div>
+          </div>
+          <div class="mmetrics">
+            <div class="mmet"><div class="mmet-val">99.9%</div><div class="mmet-lbl">Uptime</div></div>
+            <div class="mmet"><div class="mmet-val">6+</div><div class="mmet-lbl">Yrs Exp.</div></div>
+            <div class="mmet"><div class="mmet-val">30+</div><div class="mmet-lbl">Technologies</div></div>
+          </div>
+          <div class="mbar-title">Data Throughput (TB / month)</div>
+          <div class="mbars">
+            <div class="mbar" style="height:52%;opacity:.65"></div>
+            <div class="mbar" style="height:38%;opacity:.5"></div>
+            <div class="mbar" style="height:72%;opacity:.75"></div>
+            <div class="mbar" style="height:44%;opacity:.55"></div>
+            <div class="mbar" style="height:90%;opacity:.9"></div>
+            <div class="mbar" style="height:62%;opacity:.7"></div>
+            <div class="mbar" style="height:80%;opacity:.8"></div>
+          </div>
+          <div class="mstatus">
+            <div class="mstat"><div class="mstat-dot g"></div><div class="mstat-lbl">Azure · Active</div></div>
+            <div class="mstat"><div class="mstat-dot b"></div><div class="mstat-lbl">AWS · Active</div></div>
+            <div class="mstat"><div class="mstat-dot o"></div><div class="mstat-lbl">GCP · Active</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc f1"><i class="fa-brands fa-microsoft" style="color:#0078d4"></i> Azure Databricks</div>
+      <div class="fc f2"><i class="fa-solid fa-fire" style="color:#e25d0e"></i> Apache Spark</div>
+      <div class="fc f3"><i class="fa-brands fa-aws" style="color:#ff9900"></i> Amazon AWS</div>
+      <div class="fc f4"><i class="fa-solid fa-snowflake" style="color:#29b5e8"></i> Snowflake</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ STATS ════ -->
+<div class="stats-strip">
+  <div class="W">
+    <div class="rv"><div class="ss-num">6+</div><div class="ss-lbl">Years Experience</div></div>
+    <div class="rv d1"><div class="ss-num">3</div><div class="ss-lbl">Cloud Platforms</div></div>
+    <div class="rv d2"><div class="ss-num">3</div><div class="ss-lbl">Enterprise Roles</div></div>
+    <div class="rv d3"><div class="ss-num">30+</div><div class="ss-lbl">Technologies</div></div>
+  </div>
+</div>
+
+<!-- ════ ABOUT ════ -->
+<section class="SA" id="about">
+  <div class="W">
+    <div class="about-grid">
+      <div class="rv">
+        <div class="about-vis">
+          <div class="vis-hd"><i class="fa-solid fa-diagram-project"></i>Data Pipeline Architecture</div>
+          <div class="apipe">
+            <div class="anode"><div class="anode-ico"><i class="fa-solid fa-wave-square" style="color:#231f20"></i></div><div class="anode-lbl">Ingest</div><div class="anode-sub">Kafka · Sqoop · Flume</div></div>
+            <div class="aarr"><i class="fa-solid fa-chevron-right"></i></div>
+            <div class="anode"><div class="anode-ico"><i class="fa-solid fa-fire" style="color:#e25d0e"></i></div><div class="anode-lbl">Transform</div><div class="anode-sub">Spark · PySpark · Hive</div></div>
+            <div class="aarr"><i class="fa-solid fa-chevron-right"></i></div>
+            <div class="anode"><div class="anode-ico"><i class="fa-solid fa-snowflake" style="color:#29b5e8"></i></div><div class="anode-lbl">Serve</div><div class="anode-sub">Snowflake · BigQuery</div></div>
+          </div>
+          <hr class="aline"/>
+          <div class="vis-hd"><i class="fa-solid fa-cloud"></i>Cloud Footprint</div>
+          <div class="cloud-row">
+            <span class="cb az"><i class="fa-brands fa-microsoft"></i> Microsoft Azure</span>
+            <span class="cb aws"><i class="fa-brands fa-aws"></i> Amazon AWS</span>
+            <span class="cb gcp"><i class="fa-brands fa-google"></i> Google Cloud</span>
+          </div>
+          <hr class="aline"/>
+          <div class="vis-hd"><i class="fa-solid fa-brain"></i>AI / ML Integration</div>
+          <div class="ai-pills">
+            <span class="pill">LLMs</span><span class="pill">PySpark MLlib</span>
+            <span class="pill">NLP Pipelines</span><span class="pill">RAG</span>
+            <span class="pill">Prompt Engineering</span><span class="pill">GitHub Copilot</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text rv d1">
+        <div style="margin-bottom:1.5rem">
+          <div class="eyebrow">About Me</div>
+          <h2 class="sec-title">Building data systems that move the needle</h2>
+          <div class="rule"></div>
+        </div>
+        <p>I'm a <b>Senior Data Engineer</b> currently at <b>Mastercard in Toronto</b>, designing and operating cloud data infrastructure that processes millions of financial transactions daily.</p>
+        <p>My work spans the full stack — from raw ingestion with <b>Apache Kafka</b> to high-performance analytical warehouses on <b>Snowflake and Azure Synapse</b>, orchestrated by <b>Apache Airflow</b> and processed with <b>PySpark on Azure Databricks</b>.</p>
+        <p>I'm deeply focused on <b>AI-integrated data engineering</b> — embedding LLMs, NLP, and GenAI capabilities into production data systems.</p>
+        <div class="traits">
+          <div class="trait"><div class="trait-ic"><i class="fa-solid fa-route"></i></div><div class="trait-tx"><h5>End-to-End Pipeline Design</h5><p>From raw ingestion to analytical serving — production-grade at scale</p></div></div>
+          <div class="trait"><div class="trait-ic"><i class="fa-solid fa-bolt"></i></div><div class="trait-tx"><h5>Real-Time Streaming</h5><p>Kafka, Spark Streaming — sub-second event processing</p></div></div>
+          <div class="trait"><div class="trait-ic"><i class="fa-solid fa-shield-halved"></i></div><div class="trait-tx"><h5>Data Governance &amp; Security</h5><p>RBAC, IAM, encryption — secure, compliant data platforms</p></div></div>
+          <div class="trait"><div class="trait-ic"><i class="fa-solid fa-robot"></i></div><div class="trait-tx"><h5>AI-Augmented Engineering</h5><p>LLMs, GenAI, ML pipelines integrated into production data systems</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SKILLS ════ -->
+<section class="S" id="skills">
+  <div class="W">
+    <div class="center-hd rv">
+      <div class="eyebrow">Technical Skills</div>
+      <h2 class="sec-title">The complete modern data engineering stack</h2>
+      <p class="sec-sub">Every tool chosen because it belongs in production.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="sk-grid">
+      <div class="sk-card rv"><div class="sk-head"><div class="sk-ico"><i class="fa-brands fa-python" style="color:#3776ab"></i></div><h3>Programming</h3></div><div class="sk-tags"><span class="skt">Python</span><span class="skt">Scala</span><span class="skt">SQL</span><span class="skt">Shell Scripting</span></div></div>
+      <div class="sk-card rv d1"><div class="sk-head"><div class="sk-ico"><i class="fa-solid fa-fire" style="color:#e25d0e"></i></div><h3>Big Data Processing</h3></div><div class="sk-tags"><span class="skt">Apache Spark</span><span class="skt">PySpark</span><span class="skt">Hadoop</span><span class="skt">Spark Streaming</span><span class="skt">MapReduce</span></div></div>
+      <div class="sk-card rv d2"><div class="sk-head"><div class="sk-ico"><i class="fa-solid fa-layer-group" style="color:#f59e0b"></i></div><h3>Hadoop Ecosystem</h3></div><div class="sk-tags"><span class="skt">HDFS</span><span class="skt">Hive</span><span class="skt">Pig</span><span class="skt">HBase</span><span class="skt">Sqoop</span><span class="skt">Impala</span><span class="skt">Flume</span><span class="skt">Zookeeper</span></div></div>
+      <div class="sk-card rv"><div class="sk-head"><div class="sk-ico"><i class="fa-solid fa-wave-square" style="color:#231f20"></i></div><h3>Streaming &amp; Messaging</h3></div><div class="sk-tags"><span class="skt">Apache Kafka</span><span class="skt">Kafka Streams</span><span class="skt">Google Pub/Sub</span><span class="skt">Azure Event Hub</span></div></div>
+      <div class="sk-card rv d1"><div class="sk-head"><div class="sk-ico"><i class="fa-solid fa-database" style="color:#336791"></i></div><h3>Databases</h3></div><div class="sk-tags"><span class="skt">MySQL</span><span class="skt">PostgreSQL</span><span class="skt">MongoDB</span><span class="skt">Cassandra</span><span class="skt">HBase</span></div></div>
+      <div class="sk-card rv d2"><div class="sk-head"><div class="sk-ico"><i class="fa-solid fa-snowflake" style="color:#29b5e8"></i></div><h3>Data Warehousing</h3></div><div class="sk-tags"><span class="skt">Snowflake</span><span class="skt">Amazon Redshift</span><span class="skt">Google BigQuery</span><span class="skt">Azure Synapse</span><span class="skt">Databricks</span></div></div>
+      <div class="sk-card rv"><div class="sk-head"><div class="sk-ico"><i class="fa-solid fa-cloud" style="color:#0078d4"></i></div><h3>Cloud Platforms</h3></div><div class="sk-tags"><span class="skt">Microsoft Azure</span><span class="skt">Amazon AWS</span><span class="skt">Google Cloud</span><span class="skt">ADLS Gen2</span><span class="skt">S3 · EMR · Glue</span></div></div>
+      <div class="sk-card rv d1"><div class="sk-head"><div class="sk-ico"><i class="fa-solid fa-sitemap" style="color:#017cee"></i></div><h3>Orchestration &amp; ETL</h3></div><div class="sk-tags"><span class="skt">Apache Airflow</span><span class="skt">Azure Data Factory</span><span class="skt">AWS Glue</span><span class="skt">ETL / ELT Pipelines</span></div></div>
+      <div class="sk-card rv d2"><div class="sk-head"><div class="sk-ico"><i class="fa-solid fa-brain" style="color:#7c3aed"></i></div><h3>AI / ML / GenAI</h3></div><div class="sk-tags"><span class="skt">PySpark MLlib</span><span class="skt">LLMs</span><span class="skt">NLP</span><span class="skt">RAG</span><span class="skt">Prompt Engineering</span><span class="skt">MLOps</span></div></div>
+      <div class="sk-card rv"><div class="sk-head"><div class="sk-ico"><i class="fa-brands fa-docker" style="color:#2496ed"></i></div><h3>DevOps &amp; CI/CD</h3></div><div class="sk-tags"><span class="skt">Git</span><span class="skt">Jenkins</span><span class="skt">GitHub Actions</span><span class="skt">Docker</span><span class="skt">Kubernetes</span><span class="skt">Maven</span></div></div>
+      <div class="sk-card rv d1"><div class="sk-head"><div class="sk-ico"><i class="fa-solid fa-chart-line" style="color:#f2c811"></i></div><h3>Monitoring &amp; BI</h3></div><div class="sk-tags"><span class="skt">CloudWatch</span><span class="skt">Datadog</span><span class="skt">Prometheus</span><span class="skt">Power BI</span><span class="skt">Tableau</span></div></div>
+      <div class="sk-card rv d2"><div class="sk-head"><div class="sk-ico"><i class="fa-solid fa-shield-halved" style="color:#16a34a"></i></div><h3>Security &amp; Governance</h3></div><div class="sk-tags"><span class="skt">RBAC</span><span class="skt">IAM</span><span class="skt">Azure Active Directory</span><span class="skt">Data Governance</span><span class="skt">Encryption</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ EXPERIENCE ════ -->
+<section class="SA" id="experience">
+  <div class="W">
+    <div class="rv" style="margin-bottom:3rem">
+      <div class="eyebrow">Work Experience</div>
+      <h2 class="sec-title">Where I've delivered real impact</h2>
+      <p class="sec-sub" style="max-width:500px">6 years of production data engineering across fintech, enterprise, and healthcare.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="exp-wrap rv">
+      <div class="timeline">
+
+        <!-- Mastercard -->
+        <div class="tl-item">
+          <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+          <div class="tl-card">
+            <div class="tl-hd">
+              <div class="tl-hd-left">
+                <div class="tl-role">Azure Data Engineer</div>
+                <div class="tl-co"><i class="fa-solid fa-building-columns"></i> Mastercard</div>
+              </div>
+              <div class="tl-meta">
+                <span class="tl-period">Sep 2024 — Present</span>
+                <span class="tl-loc"><i class="fa-solid fa-location-dot"></i> Toronto, Canada</span>
+              </div>
+            </div>
+            <span class="tl-cloud az"><i class="fa-brands fa-microsoft"></i> Microsoft Azure</span>
+            <ul class="tl-ul">
+              <li><span class="tl-bul"></span><span class="tl-txt">Designed scalable <b>ETL/ELT pipelines</b> using Python, Scala, and SQL to ingest and transform large volumes of financial data into enterprise data platforms.</span></li>
+              <li><span class="tl-bul"></span><span class="tl-txt">Built cloud-native pipelines with <b>Azure Data Factory, Azure Databricks, and Apache Airflow</b> for reliable orchestration of batch and real-time workloads.</span></li>
+              <li><span class="tl-bul"></span><span class="tl-txt">Architected <b>Azure Data Lake Storage (ADLS Gen2)</b> integrated with Azure Synapse Analytics and Snowflake, powering enterprise BI and advanced analytics.</span></li>
+              <li><span class="tl-bul"></span><span class="tl-txt">Built real-time streaming pipelines with <b>Apache Kafka and Azure Event Hub</b> processing millions of financial transaction events daily.</span></li>
+              <li><span class="tl-bul"></span><span class="tl-txt">Enforced data governance using <b>Azure AD, RBAC, and encryption</b> to meet PCI-DSS and GDPR compliance requirements.</span></li>
+              <li><span class="tl-bul"></span><span class="tl-txt">Automated CI/CD using <b>Git, Jenkins, Docker, and Kubernetes</b>; integrated <b>LLMs and NLP</b> via PySpark MLlib and GitHub Copilot.</span></li>
+            </ul>
+            <div class="tl-tags"><span class="tl-tag">Azure Databricks</span><span class="tl-tag">ADF</span><span class="tl-tag">Kafka</span><span class="tl-tag">PySpark</span><span class="tl-tag">Snowflake</span><span class="tl-tag">Airflow</span><span class="tl-tag">LLMs</span><span class="tl-tag">CI/CD</span></div>
+          </div>
+        </div>
+
+        <!-- AWS -->
+        <div class="tl-item">
+          <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+          <div class="tl-card">
+            <div class="tl-hd">
+              <div class="tl-hd-left">
+                <div class="tl-role">AWS Data Engineer</div>
+                <div class="tl-co"><i class="fa-solid fa-building"></i> Enterprise Role</div>
+              </div>
+              <div class="tl-meta">
+                <span class="tl-period">Sep 2023 — Sep 2024</span>
+                <span class="tl-loc"><i class="fa-solid fa-location-dot"></i> Canada</span>
+              </div>
+            </div>
+            <span class="tl-cloud aws"><i class="fa-brands fa-aws"></i> Amazon AWS</span>
+            <ul class="tl-ul">
+              <li><span class="tl-bul"></span><span class="tl-txt">Architected scalable <b>ETL/ELT pipelines</b> using AWS Glue, Lambda, and EMR to process enterprise data into centralized Data Lakes on Amazon S3.</span></li>
+              <li><span class="tl-bul"></span><span class="tl-txt">Built high-performance data warehousing using <b>Amazon Redshift, Snowflake, and Google BigQuery</b> for analytics and regulatory reporting at enterprise scale.</span></li>
+              <li><span class="tl-bul"></span><span class="tl-txt">Developed real-time ingestion using <b>Apache Kafka, Flume, and Sqoop</b>; distributed processing with <b>Hadoop and Apache Spark</b> for multi-TB datasets.</span></li>
+              <li><span class="tl-bul"></span><span class="tl-txt">Automated orchestration with <b>Apache Airflow and GitHub Actions</b>; enforced security using <b>IAM, AWS CloudTrail, and CloudWatch</b>.</span></li>
+            </ul>
+            <div class="tl-tags"><span class="tl-tag">AWS Glue</span><span class="tl-tag">EMR</span><span class="tl-tag">Redshift</span><span class="tl-tag">Snowflake</span><span class="tl-tag">BigQuery</span><span class="tl-tag">Kafka</span><span class="tl-tag">Spark</span><span class="tl-tag">Airflow</span></div>
+          </div>
+        </div>
+
+        <!-- GCP -->
+        <div class="tl-item">
+          <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+          <div class="tl-card">
+            <div class="tl-hd">
+              <div class="tl-hd-left">
+                <div class="tl-role">GCP Data Engineer</div>
+                <div class="tl-co"><i class="fa-solid fa-building"></i> KPR Techno Software Solutions</div>
+              </div>
+              <div class="tl-meta">
+                <span class="tl-period">May 2019 — Dec 2022</span>
+                <span class="tl-loc"><i class="fa-solid fa-location-dot"></i> Hyderabad, India</span>
+              </div>
+            </div>
+            <span class="tl-cloud gcp"><i class="fa-brands fa-google"></i> Google Cloud Platform</span>
+            <ul class="tl-ul">
+              <li><span class="tl-bul"></span><span class="tl-txt">Delivered scalable pipelines on <b>GCP using BigQuery, Cloud Dataflow, and Pub/Sub</b> to process pharmaceutical and healthcare data from enterprise sources.</span></li>
+              <li><span class="tl-bul"></span><span class="tl-txt">Built ETL/ELT workflows integrating MySQL, PostgreSQL, MongoDB, Cassandra, and HBase into <b>BigQuery and Snowflake</b> for analytics and regulatory reporting.</span></li>
+              <li><span class="tl-bul"></span><span class="tl-txt">Optimized <b>Data Lake architectures</b> on GCS and BigQuery; implemented batch and streaming ingestion with <b>Kafka, Flume, and Sqoop</b>.</span></li>
+              <li><span class="tl-bul"></span><span class="tl-txt">Orchestrated workflows with <b>Apache Airflow and CI/CD</b> (Git, Maven, Jenkins) in an Agile delivery environment.</span></li>
+            </ul>
+            <div class="tl-tags"><span class="tl-tag">GCP</span><span class="tl-tag">BigQuery</span><span class="tl-tag">Dataflow</span><span class="tl-tag">PySpark</span><span class="tl-tag">Kafka</span><span class="tl-tag">Airflow</span><span class="tl-tag">Snowflake</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ EDUCATION ════ -->
+<section class="S" id="education">
+  <div class="W">
+    <div class="rv" style="margin-bottom:3rem">
+      <div class="eyebrow">Education</div>
+      <h2 class="sec-title">Academic background</h2>
+      <div class="rule"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card rv">
+        <div class="edu-bar"></div>
+        <div class="edu-ico"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="edu-deg">PG Diploma in Predictive Analytics</div>
+        <div class="edu-school">Conestoga College</div>
+        <div class="edu-loc"><i class="fa-solid fa-location-dot"></i> Canada</div>
+        <div class="edu-ts"><span class="edu-t">Machine Learning</span><span class="edu-t">Predictive Modeling</span><span class="edu-t">Statistical Analysis</span></div>
+      </div>
+      <div class="edu-card rv d1">
+        <div class="edu-bar"></div>
+        <div class="edu-ico"><i class="fa-solid fa-building-columns"></i></div>
+        <div class="edu-deg">Bachelor of Computer Applications</div>
+        <div class="edu-school">Sri Venkateswara University</div>
+        <div class="edu-loc"><i class="fa-solid fa-location-dot"></i> India</div>
+        <div class="edu-ts"><span class="edu-t">Computer Science</span><span class="edu-t">Database Systems</span><span class="edu-t">Algorithms</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CONTACT ════ -->
+<section class="SA" id="contact">
+  <div class="W">
+    <div class="center-hd rv">
+      <div class="eyebrow">Contact</div>
+      <h2 class="sec-title">Let's build something together</h2>
+      <p class="sec-sub">Open to full-time roles, contracts, and data engineering collaborations.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="cl rv">
+        <h3>Ready to take your<br/>data platform further?</h3>
+        <p>Whether you need scalable pipelines, a cloud data warehouse, or AI-integrated data systems — I bring the production depth to deliver.</p>
+        <div class="cinfo-list">
+          <div class="ci-row">
+            <div class="ci-ico"><i class="fa-solid fa-envelope"></i></div>
+            <div><label>Email</label><a href="mailto:tejasweelekkala24@gmail.com">tejasweelekkala24@gmail.com</a></div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-ico"><i class="fa-solid fa-location-dot"></i></div>
+            <div><label>Location</label><span>Canada</span></div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-ico"><i class="fa-solid fa-briefcase"></i></div>
+            <div><label>Current Role</label><span>Azure Data Engineer · Mastercard</span></div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-ico"><i class="fa-solid fa-calendar-check"></i></div>
+            <div><label>Schedule a Meeting</label><a href="https://calendly.com/tejasweelekkala24/intro-call-tejaswee-lekkala" target="_blank">Book a Call on Calendly</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="cr rv d1">
+        <a href="https://www.linkedin.com/in/tejaswee-data-engineer/" target="_blank" class="sc sc-li">
+          <div class="sc-ico"><i class="fa-brands fa-linkedin-in"></i></div>
+          <div class="sc-txt"><label>Connect on</label><span>LinkedIn Profile</span></div>
+          <i class="fa-solid fa-arrow-right sc-arr"></i>
+        </a>
+        <a href="mailto:tejasweelekkala24@gmail.com" class="sc sc-em">
+          <div class="sc-ico"><i class="fa-solid fa-envelope"></i></div>
+          <div class="sc-txt"><label>Send an email</label><span>tejasweelekkala24@gmail.com</span></div>
+          <i class="fa-solid fa-arrow-right sc-arr"></i>
+        </a>
+        <a href="https://calendly.com/tejasweelekkala24/intro-call-tejaswee-lekkala" target="_blank" class="sc sc-cal">
+          <div class="sc-ico"><i class="fa-solid fa-calendar-check"></i></div>
+          <div class="sc-txt"><label>Schedule a call</label><span>Book via Calendly</span></div>
+          <i class="fa-solid fa-arrow-right sc-arr"></i>
+        </a>
+        <a href="resume.html" target="_blank" class="sc">
+          <div class="sc-ico" style="background:#eef3ff;color:#2255cc"><i class="fa-solid fa-file-lines"></i></div>
+          <div class="sc-txt"><label>View / Download</label><span>Resume — Senior Data Engineer</span></div>
+          <i class="fa-solid fa-arrow-right sc-arr"></i>
+        </a>
+        <div class="open-bar">
+          <div class="op-dot"></div>
+          <div class="op-txt">
+            <strong>Currently open to opportunities</strong>
+            <span>Full-time · Contract · Remote or Hybrid</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="W">
+    <p>© 2026 <strong>Tejaswee Lekkala</strong> &nbsp;·&nbsp; Senior Data Engineer &nbsp;·&nbsp; Canada &nbsp;·&nbsp;
+      <a href="https://calendly.com/tejasweelekkala24/intro-call-tejaswee-lekkala" target="_blank" style="color:rgba(255,255,255,.6);text-decoration:underline;">Book a Call</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+/* ── Theme ── */
+const html = document.documentElement;
+const tBtn = document.getElementById('themeBtn');
+const tIco = document.getElementById('tIco');
+const sv   = localStorage.getItem('theme') || 'light';
+html.setAttribute('data-theme', sv);
+tIco.className = sv === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+tBtn.addEventListener('click', () => {
+  const n = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', n);
+  localStorage.setItem('theme', n);
+  tIco.className = n === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+});
+
+/* ── Mobile nav ── */
+const ham = document.getElementById('hamBtn');
+const mob = document.getElementById('mobMenu');
+ham.addEventListener('click', () => mob.classList.toggle('open'));
+function cm() { mob.classList.remove('open'); }
+
+/* ── Banner: measure real height → set hero padding ── */
+function syncHeroPadding() {
+  const b  = document.getElementById('otwBanner');
+  const h  = document.getElementById('home');
+  const bh = b.classList.contains('hidden') ? 0 : b.offsetHeight;
+  h.style.paddingTop = 'calc(var(--nav) + ' + bh + 'px + 60px)';
+}
+syncHeroPadding();
+window.addEventListener('resize', syncHeroPadding);
+
+document.getElementById('otwClose').addEventListener('click', () => {
+  document.getElementById('otwBanner').classList.add('hidden');
+  document.getElementById('home').style.paddingTop = 'calc(var(--nav) + 60px)';
+});
+
+/* ── Scroll reveal ── */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.rv').forEach(el => ro.observe(el));
+
+/* ── Nav shadow + active link ── */
+const secs = document.querySelectorAll('section[id]');
+const nls  = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').style.boxShadow =
+    window.scrollY > 20 ? '0 2px 20px rgba(15,23,42,.08)' : 'none';
+  let cur = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+  nls.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + cur));
+});
+</script>
+</body>
+</html>
